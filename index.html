@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#210f20">
+  <meta name="description" content="A little birthday universe made just for Saniya.">
+  <title>For Saniya ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="For Saniya home"><span class="brand-star">✦</span> a little universe <span class="brand-for">for Saniya</span></a>
+    <div class="top-actions">
+      <button class="icon-button" id="soundToggle" type="button" aria-label="Toggle sound" title="Toggle sound">♫ <span id="soundLabel">Sound on</span></button>
+      <button class="icon-button" id="restartTop" type="button" title="Restart experience">↻ <span>Start over</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen active" id="welcome" aria-labelledby="welcomeTitle">
+      <div class="hero-wrap">
+        <div class="eyebrow"><span class="pulse-dot"></span> A VERY IMPORTANT LITTLE CELEBRATION</div>
+        <p class="small-kicker">To the girl who makes ordinary days feel ✨</p>
+        <h1 id="welcomeTitle">Happy Birthday,<br><em>Saniya.</em></h1>
+        <p class="hero-copy">I made you a tiny world. There are secrets to find, stars to catch, gifts to open… and one very special ending.</p>
+        <div class="hero-cta">
+          <button class="primary-button" id="beginBtn">Enter your little universe <span>→</span></button>
+          <span class="micro-note">Best experienced with sound on · takes about 4 minutes</span>
+        </div>
+        <div class="floating-orbit orbit-a">✧</div><div class="floating-orbit orbit-b">♡</div><div class="floating-orbit orbit-c">✦</div>
+      </div>
+      <div class="bottom-hint">MADE WITH A LITTLE EXTRA LOVE <span>✦</span></div>
+    </section>
+
+    <section class="screen" id="envelope" aria-labelledby="envelopeTitle">
+      <div class="section-heading">
+        <div class="eyebrow">CHAPTER 01 · THE INVITATION</div>
+        <h2 id="envelopeTitle">A little something<br><em>for your eyes only.</em></h2>
+        <p>There's a letter waiting. Tap the seal to open it.</p>
+      </div>
+      <button class="envelope-scene" id="openEnvelope" type="button" aria-label="Open the sealed birthday letter">
+        <div class="envelope-glow"></div>
+        <div class="letter">
+          <div class="letter-content"><span class="letter-label">A NOTE FOR YOU</span><span class="letter-script">Dear Saniya,</span><span class="letter-lines">Today, the universe<br>is celebrating you.</span><span class="letter-heart">♡</span></div>
+        </div>
+        <div class="envelope-back"></div><div class="envelope-flap"></div>
+        <div class="envelope-front"></div><div class="wax-seal">S</div>
+      </button>
+      <p class="interaction-hint" id="envelopeHint">TAP THE ENVELOPE TO OPEN</p>
+      <button class="text-button hidden" id="toStars">Continue to the next surprise →</button>
+    </section>
+
+    <section class="screen" id="stars" aria-labelledby="starsTitle">
+      <div class="section-heading">
+        <div class="eyebrow">CHAPTER 02 · MAKE A WISH</div>
+        <h2 id="starsTitle">Catch a little<br><em>stardust.</em></h2>
+        <p>Catch <strong>5 falling stars</strong> before they disappear. Every star brings a tiny wish.</p>
+      </div>
+      <div class="game-hud"><span>STARS CAUGHT <strong id="starScore">0 / 5</strong></span><span class="game-tip">Tap or click the stars ✦</span></div>
+      <div class="star-game" id="starGame" aria-label="Star catching game area">
+        <div class="game-start" id="gameStart"><span class="start-icon">✧</span><p>Ready to collect some magic?</p><button class="primary-button compact" id="startGame">Start the game</button></div>
+        <div class="game-message hidden" id="gameMessage" aria-live="polite"></div>
+      </div>
+      <div class="wish-strip" id="wishStrip" aria-live="polite">Your wishes will appear here…</div>
+      <button class="text-button hidden" id="toGifts">All five wishes collected — open your gifts →</button>
+    </section>
+
+    <section class="screen" id="gifts" aria-labelledby="giftsTitle">
+      <div class="section-heading">
+        <div class="eyebrow">CHAPTER 03 · THREE LITTLE SECRETS</div>
+        <h2 id="giftsTitle">Pick your<br><em>pretty surprises.</em></h2>
+        <p>Three gifts. Three little notes. Open all of them to unlock the next chapter.</p>
+      </div>
+      <div class="gift-grid">
+        <button class="gift-card" data-gift="0" type="button"><span class="gift-number">01</span><span class="gift-emoji">🎀</span><span class="gift-name">A soft reminder</span><span class="gift-open">OPEN GIFT ↗</span></button>
+        <button class="gift-card" data-gift="1" type="button"><span class="gift-number">02</span><span class="gift-emoji">🌙</span><span class="gift-name">A little wish</span><span class="gift-open">OPEN GIFT ↗</span></button>
+        <button class="gift-card" data-gift="2" type="button"><span class="gift-number">03</span><span class="gift-emoji">💌</span><span class="gift-name">Just because</span><span class="gift-open">OPEN GIFT ↗</span></button>
+      </div>
+      <div class="gift-progress"><span id="giftProgressText">0 of 3 gifts opened</span><div class="progress-track"><span id="giftProgress"></span></div></div>
+      <button class="text-button hidden" id="toCake">Every gift opened. One last birthday ritual →</button>
+    </section>
+
+    <section class="screen" id="cake" aria-labelledby="cakeTitle">
+      <div class="section-heading">
+        <div class="eyebrow">CHAPTER 04 · THE BIRTHDAY RITUAL</div>
+        <h2 id="cakeTitle">Make a wish,<br><em>birthday girl.</em></h2>
+        <p>Take a breath, make your wish, then blow out the candles — or tap the button.</p>
+      </div>
+      <div class="cake-stage">
+        <div class="cake-glow"></div>
+        <div class="candles" id="candles"><span class="candle"><i></i></span><span class="candle"><i></i></span><span class="candle"><i></i></span></div>
+        <div class="cake"><div class="icing"></div><div class="cake-band"></div><div class="cake-base"></div></div>
+        <div class="cake-plate"></div>
+        <div class="cake-sprinkle sprinkle-a">✦</div><div class="cake-sprinkle sprinkle-b">♡</div>
+      </div>
+      <div class="cake-controls"><button class="primary-button" id="blowBtn">I made my wish — blow candles <span>♡</span></button><button class="text-button hidden" id="toLetter">See your final surprise →</button></div>
+      <p class="micro-note" id="micStatus">Optional: allow microphone access to blow naturally. Your audio is not recorded.</p>
+    </section>
+
+    <section class="screen" id="letter" aria-labelledby="letterTitle">
+      <div class="section-heading final-heading">
+        <div class="eyebrow">THE LAST LITTLE SURPRISE</div>
+        <h2 id="letterTitle">A letter, from<br><em>my heart to yours.</em></h2>
+        <p class="final-intro">No game this time. Just a few words for you.</p>
+      </div>
+      <article class="final-letter">
+        <div class="letter-topline"><span>10 · 03</span><span>FOR SANIYA, ALWAYS ✦</span></div>
+        <p class="typed-text" id="typedText"></p>
+        <div class="letter-signoff hidden" id="signoff"><span>With all my affection,</span><strong>Your person <b>♡</b></strong></div>
+      </article>
+      <div class="final-actions hidden" id="finalActions"><button class="primary-button" id="celebrateAgain">Celebrate again <span>↻</span></button><button class="text-button" id="copyLink">Copy this page's link ↗</button></div>
+      <p class="bottom-hint final-foot">HAPPY BIRTHDAY, SANIYA <span>♡</span></p>
+    </section>
+  </main>
+
+  <div class="chapter-nav" id="chapterNav" aria-label="Experience progress">
+    <span class="nav-step current" data-step="0"></span><span class="nav-step" data-step="1"></span><span class="nav-step" data-step="2"></span><span class="nav-step" data-step="3"></span><span class="nav-step" data-step="4"></span><span class="nav-step" data-step="5"></span>
+  </div>
+
+  <div class="modal-backdrop hidden" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
+    <div class="modal-card"><button class="modal-close" id="closeGift" aria-label="Close">×</button><div class="modal-sparkle">✦</div><p class="eyebrow">A LITTLE GIFT FOR YOU</p><h3 id="giftModalTitle">A note for Saniya</h3><p id="giftModalText"></p><button class="primary-button compact" id="giftModalDone">Keep this close ♡</button></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
